@@ -1,25 +1,29 @@
-import logo from './logo.svg';
-import './App.css';
+import React, { useState, useEffect } from "react";
+import LoginPage from "./pages/LoginPage";
+import HomePage from "./pages/HomePage";
+import ProductDetail from "./pages/ProductDetail";
+import PurchasePage from "./pages/PurchasePage";
 
-function App() {
+export default function App() {
+  const [user, setUser] = useState(null);
+  const [page, setPage] = useState("LoginPage");
+  const [pageProps, setPageProps] = useState({});
+
+  const navigate = (pageName, props = {}) => {
+    setPage(pageName);
+    setPageProps(props);
+  };
+
+  const pages = {
+    LoginPage: <LoginPage navigate={navigate} setUser={setUser} />,
+    HomePage: <HomePage navigate={navigate} user={user} />,
+    ProductDetail: <ProductDetail navigate={navigate} user={user} {...pageProps} />,
+    PurchasePage: <PurchasePage navigate={navigate} user={user} {...pageProps} />,
+  };
+
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
+    <div style={{ maxWidth: 1200, margin: "0 auto", padding: 20 }}>
+      {pages[page]}
     </div>
   );
 }
-
-export default App;
